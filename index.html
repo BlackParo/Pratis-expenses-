@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Expense Wallet</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div>
+            <h1>Expense Wallet</h1>
+            <p>Track your daily expenses</p>
+        </div>
+
+        <button id="themeBtn" class="theme-btn">🌙</button>
+    </header>
+
+
+    <main class="container">
+
+        <!-- Balance Card -->
+        <section class="balance-card">
+
+            <div class="balance-title">
+                <span>Available Balance</span>
+                <span id="balanceStatus">₹</span>
+            </div>
+
+            <h2 id="balance">₹0.00</h2>
+
+            <button id="setBalanceBtn" class="balance-btn">
+                Set Starting Balance
+            </button>
+
+        </section>
+
+
+        <!-- Summary -->
+        <section class="summary">
+
+            <div class="summary-card">
+                <span>Starting Balance</span>
+                <strong id="startingBalance">₹0.00</strong>
+            </div>
+
+            <div class="summary-card expense">
+                <span>Total Spent</span>
+                <strong id="totalExpense">₹0.00</strong>
+            </div>
+
+        </section>
+
+
+        <!-- Add Expense -->
+        <section class="card">
+
+            <h2>Add Expense</h2>
+
+            <form id="expenseForm">
+
+                <div class="input-group">
+                    <label for="amount">Amount</label>
+                    <input
+                        type="number"
+                        id="amount"
+                        placeholder="Enter amount"
+                        min="0"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="category">Category</label>
+
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Food">🍔 Food</option>
+                        <option value="Travel">🚗 Travel</option>
+                        <option value="Shopping">🛍️ Shopping</option>
+                        <option value="Bills">📄 Bills</option>
+                        <option value="Education">📚 Education</option>
+                        <option value="Entertainment">🎮 Entertainment</option>
+                        <option value="Health">💊 Health</option>
+                        <option value="Other">📦 Other</option>
+                    </select>
+                </div>
+
+
+                <div class="input-group">
+                    <label for="note">Note</label>
+
+                    <input
+                        type="text"
+                        id="note"
+                        placeholder="Example: Lunch, Bus ticket..."
+                        maxlength="80"
+                    >
+                </div>
+
+
+                <div class="input-group">
+                    <label for="date">Date</label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+                </div>
+
+
+                <button type="submit" class="add-btn">
+                    + Add Expense
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Expense History -->
+        <section class="card history-card">
+
+            <div class="history-header">
+                <div>
+                    <h2>Expense History</h2>
+                    <p id="expenseCount">0 expenses</p>
+                </div>
+
+                <button id="clearBtn" class="clear-btn">
+                    Clear All
+                </button>
+            </div>
+
+
+            <div id="expenseList" class="expense-list">
+
+                <div id="emptyState" class="empty-state">
+                    <div class="empty-icon">💸</div>
+                    <h3>No expenses yet</h3>
+                    <p>Your expense history will appear here.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Balance Modal -->
+    <div id="balanceModal" class="modal">
+
+        <div class="modal-box">
+
+            <button id="closeModal" class="close-btn">
+                ×
+            </button>
+
+            <h2>Starting Balance</h2>
+
+            <p>
+                Enter the amount you currently have available.
+            </p>
+
+            <input
+                type="number"
+                id="balanceInput"
+                placeholder="₹ 0"
+                min="0"
+                step="0.01"
+            >
+
+            <button id="saveBalanceBtn" class="add-btn">
+                Save Balance
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+
+        <div class="modal-box">
+
+            <button id="closeEditModal" class="close-btn">
+                ×
+            </button>
+
+            <h2>Edit Expense</h2>
+
+            <input
+                type="number"
+                id="editAmount"
+                placeholder="Amount"
+                min="0"
+                step="0.01"
+            >
+
+            <select id="editCategory">
+                <option value="Food">🍔 Food</option>
+                <option value="Travel">🚗 Travel</option>
+                <option value="Shopping">🛍️ Shopping</option>
+                <option value="Bills">📄 Bills</option>
+                <option value="Education">📚 Education</option>
+                <option value="Entertainment">🎮 Entertainment</option>
+                <option value="Health">💊 Health</option>
+                <option value="Other">📦 Other</option>
+            </select>
+
+            <input
+                type="text"
+                id="editNote"
+                placeholder="Note"
+                maxlength="80"
+            >
+
+            <input
+                type="date"
+                id="editDate"
+            >
+
+            <button id="saveEditBtn" class="add-btn">
+                Save Changes
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <p>Expense Wallet • Your data stays on your device</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+                  </html>
